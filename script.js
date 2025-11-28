@@ -15,6 +15,7 @@ const products = [
   { name: "Keyboard", image: "key1.jpg", price: 1400 },
   { name: "Keyboard", image: "sto.jpg", price: 100 },
   { name: "Design", image: "lo.jpg", price: 50 },
+  { name: "Design", image: "jo.jfif", price: 50 },
 ];
 
 const productGrid = document.getElementById('productGrid');
