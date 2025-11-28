@@ -5,7 +5,7 @@ const products = [
   { name: "Smartwatch", image: "watch.webp", price: 199 },
   { name: "Laptop", image: "lap.jpg", price: 899 },
   { name: "Laptop", image: "lap2.jpg", price: 900 },
-  { name: "Laptop", image: "acer.jpg", price: 1000 },
+  { name: "Laptop", image: "acer.png", price: 1000 },
   { name: "Phone", image: "as.jpg", price: 1200 },
   { name: "Phone", image: "phone1.jpg", price: 1400 },
   { name: "Laptop", image: "pc1.jpg", price: 1450 },
