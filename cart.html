@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Cart - ShopEase</title>
+    <link rel="stylesheet" href="styleforhpage.css">
+    </head>
+<body>
+
+    <header>
+        <div class="logo">ShopEase</div>
+        <nav>
+            <a href="home.html">Home</a> <a href="products.html">Products</a>
+            <a href="cart.html" class="active">Cart</a>
+        </nav>
+    </header>
+
+    <section class="cart-container">
+        <h1>Your Shopping Cart</h1>
+        
+        <table id="cartTable">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="cartItems">
+                <tr><td colspan="5">Loading cart...</td></tr>
+            </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <h3>Cart Total: $<span id="cartTotal">0.00</span></h3>
+            
+            <a href="checkout.html">
+                <button class="checkout-btn" id="checkoutBtn" disabled>
+                    Proceed to Checkout
+                </button>
+            </a>
+            </div>
+    </section>
+
+    <footer>
+        <p>© 2025 ShopEase. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

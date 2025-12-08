@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - ShopEase</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+   <header>
+    <div class="logo">ShopEase | Admin</div>
+    <nav>
+        <a href="admin_products.html">Products</a> 
+        <a href="admin_orders.html" class="active">Dashboard</a> 
+        <a href="home.html">View Store</a>
+    </nav>
+</header>
+
+    <main class="admin-container" style="padding: 40px;">
+        <h1>Dashboard & Orders 📊</h1>
+
+        <!-- NEW: Analytics Section -->
+        <section class="dashboard-grid">
+            <div class="chart-container">
+                <h3>Order Statuses</h3>
+                <canvas id="orderStatusChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Sales Revenue</h3>
+                <canvas id="salesChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Existing Order List -->
+        <section class="admin-list-section">
+            <h2>Recent Orders</h2>
+            <table id="orderListTable" style="width:100%; text-align:left; border-collapse:collapse;"> 
+                <thead>
+                    <tr style="background:#ddd;">
+                        <th style="padding:10px;">Order ID</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminOrderList">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Inline init to ensure it runs
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAdminOrders(); // from script.js
+            renderDashboardCharts(); // from script.js
+        });
+        
+  
+        function renderAdminOrders() {
+            const tbody = document.getElementById('adminOrderList');
+            const orders = JSON.parse(localStorage.getItem('siteOrders')) || [];
+            tbody.innerHTML = "";
+            orders.sort((a,b) => b.id - a.id).forEach(order => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="padding:10px;">${order.id}</td>
+                    <td>${order.customerName}</td>
+                    <td>$${order.total.toFixed(2)}</td>
+                    <td>${order.status}</td>
+                    <td>
+                        <select onchange="updateOrderStatus(${order.id}, this.value)">
+                            <option value="Pending" ${order.status === 'Pending'?'selected':''}>Pending</option>
+                            <option value="Shipped" ${order.status === 'Shipped'?'selected':''}>Shipped</option>
+                            <option value="Delivered" ${order.status === 'Delivered'?'selected':''}>Delivered</option>
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>
