@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - ShopEase</title>
+    <link rel="stylesheet" href="styleforhpage.css">
+    <link rel="stylesheet" href="admin_style.css"> 
+   
+</head>
+<body>
+    <div class="settings-panel-wrapper">
+        <button class="menu-toggle" onclick="toggleSettingsPanel()">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#FFFFFF">
+                <path d="M0 0h24v24H0V0z" fill="none"/>
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+        </button>
+        <div class="settings-menu" id="settingsMenu">
+            <h3>System Settings</h3>
+            <div class="setting-item">
+                <span>Theme Mode</span>
+                <div>
+                    <button onclick="toggleTheme('light')">☀️</button>
+                    <button onclick="toggleTheme('dark')">🌙</button>
+                </div>
+            </div>
+            <div class="setting-item">
+                <span>Language</span>
+                <select id="language-select" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <span>Admin Control</span>
+                <a href="admin_orders.html">Admin Panel</a>
+            </div>
+            <div class="setting-item">
+                <span>Clear Local Data</span>
+                <button id="resetDataBtn" onclick="resetLocalData()">⚠️ Reset</button>
+            </div>
+        </div>
+    </div>
+    
+    <header>
+        <div class="logo">ShopEase</div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Signup</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="checkout-container">
+            <section class="shipping-details-section">
+                <h2>Shipping Information</h2>
+                <form id="checkoutForm">
+                    <div class="form-row">
+                        <div>
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div>
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+                    
+                    <label for="address">Street Address</label>
+                    <input type="text" id="address" required>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div>
+                            <label for="zip">ZIP / Postal Code</label>
+                            <input type="text" id="zip" required>
+                        </div>
+                    </div>
+                    
+                    <label for="country">REGION</label>
+                    <select id="country" required>
+                        <option value="">Select Country</option>
+                        <option value="us">CENTERAL ETHIPIA REGI0N</option>
+                        <option value="ca">AMHARA REGI0N</option>
+                        <option value="gb">AFAR REGI0N</option>
+                        <option value="et">OROMIA REGI0N</option>
+                        <option value="other">GAMBELA REGION</option>
+                         <option value="et">SIDAMA REGI0N</option>
+                         <option value="et">TIGRAY REGI0N</option>
+                         <option value="et">SOMALIA REGI0N</option>
+                         <option value="et">SOUTH WEST ETIOPIA REGI0N</option>
+                    </select>
+
+                    <button type="submit" class="place-order-btn" id="placeOrderBtn">
+                        Place Order (Final Step)
+                    </button>
+                </form>
+            </section>
+
+           <section class="order-summary-section">
+    <h2>Order Summary</h2>
+    
+    <div id="summaryItems">
+        <p style="font-weight: 600; margin-bottom: 10px;">Items in Cart:</p>
+        <div id="cart-items-list">
+            <p style="color: #666; font-style: italic;">(Details will load here from your cart...)</p>
+        </div>
+        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ddd;">
+    </div>
+    
+    <table class="summary-table">
+        <tr>
+            <td>Subtotal:</td>
+            <td style="text-align: right;">$<span id="summarySubtotal">0.00</span></td>
+        </tr>
+        <tr>
+            <td>Shipping:</td>
+            <td style="text-align: right;">$<span id="summaryShipping">15.00</span></td>
+        </tr>
+        <tr>
+            <td>Tax (5%):</td>
+            <td style="text-align: right;">$<span id="summaryTax">0.00</span></td>
+        </tr>
+        <tr style="border-top: 2px solid #ccc; margin-top: 10px;">
+            <td>Order Total:</td>
+            <td style="text-align: right;">$<span id="summaryTotal">0.00</span></td>
+        </tr>
+    </table>
+</section>                 
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 ShopEase. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

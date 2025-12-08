@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Products - ShopEase</title>
+  <link rel="stylesheet" href="styleforhpage.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">ShopEase</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Signup</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <section class="products-section">
+    <h1>All Products</h1>
+  <div class="filters">
+    <button onclick="filterByCategory('All')">All</button>
+    <button onclick="filterByCategory('Electronics')">Electronics</button>
+    <button onclick="filterByCategory('Clothing')">Clothing</button>
+</div>
+    <div class="product-grid" id="productGrid">
+       </div>
+  </section>
+ 
+  <footer>
+    <p>© 2025 ShopEase. All rights reserved.</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

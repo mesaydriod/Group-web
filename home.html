@@ -8,20 +8,63 @@
 </head>
 
 <body>
-
-  <header>
-    <div class="logo">ShopEase</div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="login.html">Login</a>
-      <a href="signup.html">Signup</a>
-      <a href="products.html">Products</a>
-     </div>
-        <button class="cart-btn" onclick="toggleCart()">
-           cart(<span id="cart-count">0</span>)
+ <header>
+    <div class="header-main-nav"> 
+        <div class="logo">omega</div>
+        
+        <nav>
+           <a href="login.html">Login</a>
+            <a href="cart.html">Cart</a>
+            <a href="profile.html">Profile</a> 
+            <a href="login.html">Login</a>
+         
+            <a href="products.html">Products</a>
+        </nav>
+    </div>
+    
+    <div class="search-container">
+        <input type="text" id="productSearchInput" placeholder="Search products..." onkeyup="filterProducts()">
+        <button type="button">🔍</button>
+    </div>
+    
+    <div class="settings-panel-wrapper">
+        <button class="menu-toggle" onclick="toggleSettingsPanel()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
         </button>
-    </nav>
-  </header>
+
+        <div class="settings-menu" id="settingsMenu">
+            <h3>Settings</h3>
+            
+            <div class="setting-item">
+                <span>Theme:</span>
+                <div>
+                    <button onclick="toggleTheme('light')">☀️</button>
+                    <button onclick="toggleTheme('dark')">🌙</button>
+                </div>
+            </div>
+            
+            <div class="setting-item">
+                <span>Language:</span>
+                <select id="language-select" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+            
+            <div class="setting-item">
+                <span>Admin Control</span>
+                <a href="admin_products.html">Admin Panel</a>
+            </div>
+            
+            <div class="setting-item">
+                <span>Clear Local Data</span>
+                <button id="resetDataBtn" onclick="resetLocalData()">Reset Data</button>
+            </div>
+        </div>
+    </div>
+    </header>
 
   <section class="hero">
     <div>
@@ -40,7 +83,9 @@
     <p>© 2025 ShopEase. All rights reserved.</p>
   </footer>
 
-
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
+
+
+ 

@@ -1,129 +1,880 @@
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: "Poppins", sans-serif; 
+}
 
-body { background: #f2f6ff; }
+body { 
+    background: #f2f6ff; 
+}
 
-/* HEADER */
+/* --- HEADER --- */
 header {
-  background: #ffffff;
-  padding: 20px 50px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+    background: #ffffff;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* New wrapper to group logo and main links for responsiveness */
+.header-main-nav {
+    display: flex;
+    align-items: center;
 }
 
 .logo {
-  font-size: 28px;
-  font-weight: 700;
-  color: #1e40af;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e40af;
 }
 
 nav a {
-  margin-left: 25px;
-  text-decoration: none;
-  color: #333;
-  font-size: 18px;
-  transition: 0.3s;
+    margin-left: 25px;
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    transition: 0.3s;
 }
 
-nav a:hover { color: #1e40af; }
+nav a:hover { 
+    color: #1e40af; 
+}
 
-.cart-btn{
-    background-color: #1e40af;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
+/* --- SEARCH BAR STYLES --- */
+.search-container {
+    display: flex;
+    align-items: center;
+    background: #f0f0f0;
+    border-radius: 20px;
+    padding: 5px;
+    flex-grow: 1; 
+    max-width: 400px;
+    margin: 0 20px;
+}
+
+.search-container input {
     border: none;
+    background: transparent;
+    padding: 8px 10px;
+    font-size: 16px;
+    outline: none;
+    flex-grow: 1;
 }
-.cart-btn:hover{
-    background-color: #1e3a8a;
+
+.search-container button {
+    background: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: background 0.2s;
 }
-/* HERO */
+
+.search-container button:hover {
+    background: #2962ff;
+}
+
+/* --- Settings Panel Styles --- */
+
+.settings-panel-wrapper {
+    /* FIX: Relative position to keep it in the header flow */
+    position: relative; 
+    margin-left: 20px; 
+    z-index: 2000;
+}
+
+.menu-toggle {
+    /* FIX: Position static, use flex to center icon */
+    position: static; 
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* FIX: Correct SVG Fill Color and Size */
+.menu-toggle svg {
+    fill: #1e40af; 
+    width: 26px; 
+    height: 26px; 
+    transition: fill 0.3s ease;
+}
+
+/* FIX: Cleaned up hover effect */
+.menu-toggle:hover {
+    background: rgba(25, 0, 255, 0.1); 
+    border-radius: 50%;
+}
+.menu-toggle:hover svg {
+    fill: #2962ff;
+}
+
+
+/* Settings Menu Panel: Glassmorphism style */
+.settings-menu {
+    /* FIX: Position relative to .settings-panel-wrapper */
+    position: absolute;
+    top: 40px; 
+    right: 0;
+    width: 270px;
+    
+    background: rgba(30, 30, 30, 0.85); 
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    display: none;
+    transform-origin: top right;
+    animation: fadeInScale 0.2s ease-out;
+    color: #e0e0e0; 
+}
+
+.settings-menu h3 {
+    margin-bottom: 15px;
+    color: #00C6FF; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.setting-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.setting-item span {
+    font-weight: 400;
+    color: #e0e0e0;
+}
+
+.setting-item button, 
+.setting-item select, 
+.setting-item a {
+    padding: 6px 12px;
+    border: 1px solid #1e40af;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    background: #1e40af;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.setting-item button:hover, .setting-item a:hover {
+    background: #0072FF;
+}
+
+/* Specific styling for the data reset button */
+#resetDataBtn {
+    background: #dc3545; /* Red for warning */
+    border-color: #7f1d26;
+}
+
+#resetDataBtn:hover {
+    background: #ff0019;
+}
+/* FIX: Use 'open' class for JavaScript toggle */
+.settings-menu.open {
+    display: block;
+}
+
+/* --- HERO --- */
 .hero {
-  height: 500px;
-  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-              url('https://images.unsplash.com/photo-1542291026-7eec264c27ff') no-repeat center/cover;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: white;
-  padding: 20px;
+    height: 500px;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+              url('https://images.unsplash.com/photo-1646759967491-1f291f471134') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
 }
 
 .hero h1 { font-size: 50px; font-weight: 700; margin-bottom: 15px; }
 .hero p { font-size: 20px; margin-bottom: 25px; }
 
 .hero button {
-  padding: 12px 25px;
-  font-size: 18px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  background: #1e40af;
-  color: #fff;
-  transition: 0.3s;
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #2f52c7;
+    color: #fff;
+    transition: 0.3s;
 }
 
-.hero button:hover { background: #1e3a8a; }
+.hero button:hover { 
+    background: #0642f8;
+    font-size: 1.5em; 
+}
 
-/* PRODUCTS */
-.products-section { padding: 60px 40px; text-align: center; }
-.products-section h2 { font-size: 36px; margin-bottom: 20px; }
+/* --- PRODUCTS --- */
+.products-section { 
+    padding: 60px 40px; 
+    text-align: center; 
+}
+.products-section h2 { 
+    font-size: 36px; 
+    margin-bottom: 20px; 
+}
 
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 30px;
-  margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
 }
 
 .product-card {
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  transition: 0.3s;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
 }
 
 .product-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    transform: translateY(-8px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
 }
 
 .product-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 10px;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
 .product-card h3 { margin: 15px 0; font-size: 22px; }
 .product-card p { font-size: 18px; color: #1e40af; }
 
 .product-card button {
-  background: #1e40af;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  margin-top: 10px;
-  transition: 0.3s;
+    background: #1e40af;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: 0.3s;
 }
 
-.product-card button:hover { background: #1e3a8a; }
+.product-card button:hover{
+    background-color: #2962ff;
+    font-size:1.2em
+}
 
-/* FOOTER */
+
+/* --- FOOTER --- */
 footer {
-  background: #1e40af;
-  color: white;
-  padding: 20px;
-  text-align: center;
-  margin-top: 50px;
+    background: #1e40af;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* ==================================================================== */
+/* ===== DARK MODE OVERRIDES ===== */
+/* ==================================================================== */
+body.dark-mode {
+    background: #121212;
+    color: #e0e0e0;
+}
+
+/* Header */
+body.dark-mode header {
+    background: #1e1e1e;
+    box-shadow: 0 2px 10px rgba(255,255,255,0.1);
+}
+
+body.dark-mode .logo {
+    color: #00C6FF;
+}
+
+body.dark-mode .menu-toggle svg {
+    fill: #ffffff;
+}
+
+body.dark-mode nav a {
+    color: #ddd;
+}
+body.dark-mode nav a:hover {
+    color: #61a0ff;
+}
+
+/* Dark Mode Search Bar */
+body.dark-mode .search-container {
+    background: #333333;
+}
+
+body.dark-mode .search-container input {
+    color: #e0e0e0;
+}
+
+
+/* Product Cards */
+body.dark-mode .product-card {
+    background: #1c1c1c;
+    color: #eee;
+    box-shadow: 0 4px 12px rgba(255,255,255,0.1);
+}
+
+body.dark-mode .price {
+    color: #61a0ff;
+}
+
+body.dark-mode .product-card button {
+    background: #2962ff;
+}
+
+/* Hero Section */
+body.dark-mode .hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('https://images.unsplash.com/photo-1542291026-7eec264c27ff') center/cover;
+}
+
+/* Footer */
+body.dark-mode footer {
+    background: #0f0f0f;
+}
+
+
+/* ==================================================================== */
+/* --- AMHARIC FONT FIX --- */
+/* ==================================================================== */
+body.lang-am {
+    /* Use a common system font that supports Amharic characters */
+    font-family: 'Nyala', 'Ebrima', 'Noto Sans Ethiopic', serif; 
+}
+
+/* Ensure the logo and navigation also use the Amharic-compatible font */
+body.lang-am .logo, 
+body.lang-am nav a,
+body.lang-am h1,
+body.lang-am h2,
+body.lang-am h3,
+body.lang-am .setting-item span {
+    font-family: 'Nyala', 'Ebrima', 'Noto Sans Ethiopic', serif;
+}
+
+
+/* ==================================================================== */
+/* --- CART PAGE STYLES --- */
+/* ==================================================================== */
+.cart-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 98, 9, 0.08);
+}
+
+.cart-container h1 {
+    color: #1e40af;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+/* Cart Table Styling */
+#cartTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+#cartTable thead tr {
+    background-color: #e0e7ff;
+    color: #1e40af;
+    border-bottom: 2px solid #a5b4fc;
+}
+
+#cartTable th, #cartTable td {
+    padding: 15px;
+    text-align: center;
+}
+
+#cartTable tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s;
+}
+
+#cartTable tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Remove button */
+.remove-btn {
+    background-color: #ef4444; 
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.remove-btn:hover {
+    background-color: #ff0000;
+}
+
+
+/* Cart Summary & Checkout Button */
+.cart-summary {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+    border-top: 2px solid #efb8b8;
+    padding-top: 20px;
+}
+
+.cart-summary h3 {
+    font-size: 1.5em;
+    color: #3011f3;
+}
+
+.checkout-btn {
+    background-color: #10b981; /* Green */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.checkout-btn:hover:not(:disabled) {
+    background-color: #059669;
+}
+
+.checkout-btn:disabled {
+    background-color: #9ca3af; 
+    cursor: not-allowed;
+}
+
+
+/* Dark Mode Overrides for Cart */
+body.dark-mode .cart-container {
+    background-color: #333333;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .cart-container h1 {
+    color: #00C6FF;
+}
+
+body.dark-mode #cartTable thead tr {
+    background-color: #4a4a4a;
+    color: #00C6FF;
+    border-bottom-color: #666;
+}
+
+body.dark-mode #cartTable td {
+    color: #e0e0e0;
+}
+
+body.dark-mode #cartTable tbody tr {
+    border-bottom-color: #444;
+}
+
+body.dark-mode #cartTable tbody tr:hover {
+    background-color: #3f3f3f;
+}
+
+body.dark-mode .cart-summary {
+    border-top: 2px solid #555;
+}
+
+body.dark-mode .cart-summary h3 {
+    color: #00C6FF;
+}
+
+/* ==================================================================== */
+/* --- CHECKOUT PAGE STYLES --- */
+/* ==================================================================== */
+.checkout-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px;
+    display: flex;
+    gap: 40px;
+}
+
+.shipping-details-section {
+    flex: 1.5;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.order-summary-section {
+    flex: 1;
+    background: #f8f8f8;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.shipping-details-section h2, .order-summary-section h2 {
+    font-size: 24px;
+    color: #1e40af;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+/* Form Styling */
+#checkoutForm label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+#checkoutForm input, #checkoutForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+.form-row > div {
+    flex: 1;
+}
+
+/* Summary Table */
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.summary-table td {
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+}
+.summary-table tr:last-child td {
+    border-bottom: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #1e40af;
+}
+
+/* Final Button */
+.place-order-btn {
+    width: 100%;
+    padding: 15px;
+    background: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 30px;
+    transition: background 0.3s;
+}
+
+.place-order-btn:hover:not(:disabled) {
+    background: #1e3a8a;
+}
+
+.place-order-btn:disabled {
+    background: #99aab5;
+    cursor: not-allowed;
+}
+
+/* Dark Mode Overrides for Checkout */
+body.dark-mode .shipping-details-section {
+    background: #2b2b2b;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+body.dark-mode .order-summary-section {
+    background: #333333;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+body.dark-mode .shipping-details-section h2, 
+body.dark-mode .order-summary-section h2 {
+    color: #00C6FF;
+    border-bottom-color: #555;
+}
+body.dark-mode #checkoutForm label {
+    color: #e0e0e0;
+}
+body.dark-mode #checkoutForm input, body.dark-mode #checkoutForm select {
+    background: #444;
+    color: #e0e0e0;
+    border-color: #555;
+}
+body.dark-mode .summary-table td {
+    border-bottom-color: #555;
+    color: #ccc;
+}
+body.dark-mode .summary-table tr:last-child td {
+    color: #00C6FF;
+}
+
+/* ==================================================================== */
+/* --- PROFILE PAGE STYLES --- */
+/* ==================================================================== */
+.profile-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 30px;
+}
+
+.profile-container h1 {
+    color: #1e40af;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.profile-layout {
+    display: flex;
+    gap: 30px;
+}
+
+.user-info-card {
+    flex: 1;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+.order-history-section {
+    flex: 2;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.user-info-card h2, .order-history-section h2 {
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.user-info-card p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.logout-btn {
+    background-color: #f97316; /* Orange */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #ea580c;
+}
+
+#orderHistoryTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#orderHistoryTable th, #orderHistoryTable td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.details-btn {
+    background: #1e40af;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Dark Mode Overrides for Profile */
+body.dark-mode .user-info-card,
+body.dark-mode .order-history-section {
+    background: #2b2b2b;
+    color: #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .user-info-card h2, 
+body.dark-mode .order-history-section h2 {
+    color: #00C6FF;
+    border-bottom: 1px solid #444;
+}
+
+body.dark-mode #orderHistoryTable th, 
+body.dark-mode #orderHistoryTable td {
+    border-bottom: 1px solid #444;
+}
+
+/* ==================================================================== */
+/* --- RESPONSIVENESS FIXES (Media Queries) --- */
+/* ==================================================================== */
+
+/* Tablet/Medium Screens (max-width: 1000px) */
+@media (max-width: 1000px) {
+    
+    /* 1. Header Layout Adjustments */
+    header {
+        /* Allow header elements to wrap onto multiple lines */
+        flex-wrap: wrap; 
+        padding: 15px 20px;
+    }
+
+    /* 2. Group Logo and Nav */
+    .header-main-nav {
+        /* Ensure logo and main nav stay together and take full width */
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    /* 3. Search Bar Adjustment */
+    .search-container {
+        /* Make the search bar the primary middle element in the second row */
+        order: 1; 
+        flex-grow: 1;
+        max-width: none;
+        margin: 0 10px 0 0;
+    }
+
+    /* 4. Settings/Menu Toggle */
+    .settings-panel-wrapper {
+        /* Push the settings toggle to the end of the second row */
+        order: 2; 
+        margin-left: 0; /* Remove extra margin for tight fit */
+    }
+    
+    /* Hide some secondary links on smaller screens to save space */
+    header nav a:nth-last-child(-n+2) { /* Hides Signup and Products links */
+        display: none;
+    }
+
+    /* Checkout/Profile Layout Stacking */
+    .checkout-container, .profile-layout {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .shipping-details-section, .order-summary-section, .user-info-card, .order-history-section {
+        width: 100%;
+        flex: none;
+        margin-bottom: 20px;
+    }
+}
+
+
+/* Mobile Screens (max-width: 600px) */
+@media (max-width: 600px) {
+    
+    /* 1. Stack everything vertically */
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+    
+    /* 2. Primary Navigation (Home, Cart, Profile) */
+    .header-main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .header-main-nav .logo {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .header-main-nav nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    /* 3. Search Bar takes full width */
+    .search-container {
+        order: 2; /* Moves search bar below the nav links */
+        width: 100%; 
+        margin: 10px 0 20px 0;
+    }
+    
+    /* 4. Move settings toggle to top right visually */
+    .settings-panel-wrapper {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        order: 3;
+    }
+
+    /* Show all links on mobile if there is space */
+    header nav a {
+        margin: 0 5px;
+        display: inline-block !important; /* Overrides the previous hidden rule */
+        font-size: 0.9em;
+    }
+    
+    .products-section {
+        padding: 40px 15px;
+    }
+    
+    /* Cart table scroll on small screens */
+    .cart-container {
+        overflow-x: auto;
+    }
+    #cartTable {
+        min-width: 500px;
+    }
 }
