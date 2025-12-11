@@ -204,31 +204,44 @@ function displayProducts(productsToDisplay) {
     const grid = document.getElementById("productGrid");
     if (!grid) return;
 
-    // Use the filtered list if provided, otherwise get all products
-    const products = productsToDisplay || getProducts(); 
+    const products = productsToDisplay || getProducts();
     grid.innerHTML = "";
-    
+
     if (products.length === 0) {
-        grid.innerHTML = "<p style='grid-column: 1 / -1; text-align: center; font-size: 1.2rem; padding: 50px;'>No products found matching your search criteria.</p>";
+        grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:50px;color:#666;'>No products found.</p>";
         return;
     }
-    
+
     products.forEach(p => {
         const card = document.createElement("div");
         card.className = "product-card";
-        // NOTE: The 'onerror' handles cases where the base64 data might be too long to render 
-        // or if the initial dummy 'imaig/' path is still in use for old products.
+
+        // SAFE IMAGE CREATION — FIXES GALLERY UPLOAD ISSUE
+        const img = document.createElement("img");
+        img.alt = p.name || 'Product';
+        img.style = "width:100%; height:200px; object-fit:cover; border-radius:10px;";
+
+        // Set src safely (handles long Base64 from gallery)
+        img.src = p.image || 'https://via.placeholder.com/300x300?text=No+Image';
+
+        // Fallback if broken
+        img.onerror = () => { img.src = 'https://via.placeholder.com/300x300/e74c3c/fff?text=Image+Error'; };
+
+        // Rest of card (no change)
         card.innerHTML = `
-            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/150'; this.style.backgroundColor='#f0f0f0';">
             <h3>${p.name}</h3>
-            <p>${p.description.substring(0, 50)}...</p>
-            <p class="price">$${parseFloat(p.price).toFixed(2)}</p>
+            <p>${p.description?.substring(0,50) || 'No description'}...</p>
+            <p class="price">$${parseFloat(p.price || 0).toFixed(2)}</p>
             <button onclick="addToCart(${p.id})">Add to Cart</button>
         `;
+
+        // Add image to top
+        card.prepend(img);
         grid.appendChild(card);
+
+        img.src = p.image && p.image.startsWith('data:') ? p.image : (p.image || 'https://via.placeholder.com/300x300/e74c3c/fff?text=No+Image');
     });
 }
-
 function filterProducts() {
     const searchInput = document.getElementById('productSearchInput');
     if (!searchInput) return;

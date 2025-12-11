@@ -202,7 +202,7 @@ nav a:hover {
 .hero {
     height: 500px;
     background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-              url('https://images.unsplash.com/photo-1646759967491-1f291f471134') no-repeat center/cover;
+              url('https://images.unsplash.com/photo-1542291026-7eec264c27ff') no-repeat center/cover;
     display: flex;
     justify-content: center;
     align-items: center;
